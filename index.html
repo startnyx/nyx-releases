@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nyx — Competitive Windows &amp; Fortnite Performance Suite</title>
+  <meta name="description" content="Sleek, reversible Windows &amp; Fortnite tuning suite with 56 journaled presets, Lock-In Mode, 1-click CRU &amp; NVIDIA Profile Inspector, Quick Custom Resolution (1080p/1440p/4K), and automatic in-app updates." />
+  <link rel="icon" type="image/png" href="nyx-logo.png" />
+  <style>
+    :root {
+      --bg: #06070b;
+      --bg-elev: #0b0d14;
+      --card: rgba(18, 22, 33, 0.72);
+      --card-strong: rgba(23, 28, 42, 0.84);
+      --rim: rgba(255, 255, 255, 0.14);
+      --rim-hi: rgba(255, 255, 255, 0.34);
+      --text: #f8f9fc;
+      --text-soft: #dce0eb;
+      --muted: #a8b0c2;
+      --champagne: #f0dac9;
+      --champagne-dim: rgba(240, 218, 201, 0.14);
+      --accent: #e4e8f2;
+      --success: #5eeaa0;
+      --success-dim: rgba(94, 234, 160, 0.14);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: linear-gradient(135deg, #06070b 0%, #0a0c13 50%, #0c0a11 100%);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Ambient liquid glass refraction orbs */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.22;
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 620px; height: 420px; top: -160px; right: -120px; background: radial-gradient(circle, #eef2fa, #7d96c4, transparent 70%); }
+    .orb-2 { width: 560px; height: 420px; bottom: -160px; left: -140px; background: radial-gradient(circle, #f6decc, #b89078, transparent 70%); animation-delay: -6s; }
+    .orb-3 { width: 480px; height: 360px; top: 38%; left: 42%; background: radial-gradient(circle, #9bb8f0, #5b4c8c, transparent 70%); opacity: 0.12; animation-delay: -11s; }
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(40px, -28px) scale(1.08); }
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(6, 7, 11, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--text); font-weight: 700; letter-spacing: 0.08em; font-size: 14px; }
+    .brand img { height: 30px; width: auto; }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 13.5px; font-weight: 500; transition: color 0.18s; }
+    .nav-links a:hover { color: #fff; }
+    @media (max-width: 720px) { .nav-links a.hide-sm { display: none; } }
+
+    /* Buttons & pills */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+      border: 1px solid var(--rim);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--rim-hi); background: rgba(255, 255, 255, 0.12); }
+    .btn-primary {
+      background: linear-gradient(135deg, #ffffff 0%, #f0dac9 100%);
+      color: #090b10;
+      border-color: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 8px 30px rgba(240, 218, 201, 0.22);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #ffffff 0%, #f7e6d8 100%); box-shadow: 0 12px 38px rgba(240, 218, 201, 0.34); }
+    .btn-sm { padding: 8px 16px; font-size: 13px; border-radius: 12px; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--rim);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--champagne);
+    }
+    .pill-green { background: var(--success-dim); border-color: rgba(94, 234, 160, 0.45); color: var(--success); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); box-shadow: 0 0 10px var(--success); }
+
+    /* Hero */
+    .hero { padding: 88px 0 64px; text-align: center; }
+    .hero-logo { height: 118px; width: auto; margin: 0 auto 22px; display: block; filter: drop-shadow(0 10px 30px rgba(240, 218, 201, 0.18)); }
+    .hero h1 {
+      font-size: clamp(34px, 5.8vw, 62px);
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin: 18px auto 16px;
+      max-width: 820px;
+      background: linear-gradient(180deg, #ffffff 0%, #f0dac9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p.lead {
+      font-size: clamp(15.5px, 2vw, 18.5px);
+      color: var(--muted);
+      max-width: 660px;
+      margin: 0 auto 28px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 24px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .meta-line { margin-top: 16px; font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .sec-head { text-align: center; margin-bottom: 34px; }
+    .sec-head h2 { font-size: clamp(26px, 3.6vw, 38px); font-weight: 700; letter-spacing: -0.02em; margin-top: 10px; }
+    .sec-head p { color: var(--muted); max-width: 600px; margin: 10px auto 0; font-size: 15px; }
+
+    /* Glass cards */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--rim);
+      border-top-color: rgba(255, 255, 255, 0.28);
+      border-radius: 20px;
+      padding: 22px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--rim-hi); }
+    .card .tag { font-size: 10.5px; font-family: var(--mono); color: var(--champagne); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; display: block; }
+    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; color: #fff; }
+    .card p { font-size: 13.8px; color: var(--muted); }
+
+    /* Pricing highlight card */
+    .price-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--card-strong);
+      border: 1px solid rgba(240, 218, 201, 0.42);
+      border-radius: 24px;
+      padding: 36px 32px;
+      text-align: center;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), 0 0 60px rgba(240, 218, 201, 0.08);
+      backdrop-filter: blur(22px);
+    }
+    .price { font-size: 52px; font-weight: 800; color: #fff; letter-spacing: -0.03em; margin: 12px 0 4px; }
+    .price span { font-size: 15px; font-weight: 500; color: var(--muted); }
+    .check-list { list-style: none; text-align: left; max-width: 440px; margin: 22px auto 26px; display: grid; gap: 10px; }
+    .check-list li { display: flex; gap: 10px; font-size: 14px; color: var(--text-soft); }
+    .check-list li::before { content: "✓"; color: var(--success); font-weight: 800; flex-shrink: 0; }
+
+    /* Resolution pills showcase */
+    .res-tiers { display: grid; gap: 12px; max-width: 780px; margin: 0 auto; }
+    .res-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .res-label { width: 56px; font-family: var(--mono); font-size: 12px; color: var(--champagne); font-weight: 700; }
+    .res-chip { padding: 6px 12px; border-radius: 10px; font-family: var(--mono); font-size: 12.5px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--rim); color: var(--text-soft); }
+
+    /* FAQ */
+    .faq { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+    details {
+      background: var(--card);
+      border: 1px solid var(--rim);
+      border-radius: 16px;
+      padding: 16px 20px;
+      backdrop-filter: blur(14px);
+    }
+    summary { font-weight: 600; font-size: 15px; cursor: pointer; color: #fff; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--champagne); font-size: 20px; font-weight: 400; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; font-size: 13.8px; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 28px 0 40px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--champagne); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="aurora">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <img src="nyx-logo.png" alt="Nyx Logo" />
+        <span>NYX</span>
+      </a>
+      <nav class="nav-links">
+        <a class="hide-sm" href="#features">Features</a>
+        <a class="hide-sm" href="#resolutions">Custom Res</a>
+        <a class="hide-sm" href="#faq">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="https://payhip.com/b/C4qnT" target="_blank" rel="noopener">Get Nyx</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <img class="hero-logo" src="nyx-logo.png" alt="Nyx Performance Suite" />
+      <div class="pill pill-green"><span class="dot"></span> <span id="ver-pill">v1.1.1 · Windows 10 / 11 (64-bit)</span></div>
+      <h1>Built for Competitive Fortnite &amp; Low-Latency Windows.</h1>
+      <p class="lead">
+        A sleek Liquid Glass performance suite with 56 reversible presets, Lock-In Mode, 1-click CRU &amp; NVIDIA Profile Inspector setup, automatic custom resolutions, and lifetime in-app updates.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://payhip.com/b/C4qnT" target="_blank" rel="noopener">Buy Nyx — Instant Key Delivery</a>
+        <a class="btn" href="#features">Explore Features</a>
+      </div>
+      <div class="badges">
+        <span class="pill">EAC-Safe · No Injection</span>
+        <span class="pill">Journaled &amp; Reversible</span>
+        <span class="pill">Auto In-App Updates</span>
+        <span class="pill">ECDSA P-256 License Keys</span>
+      </div>
+      <div class="meta-line">Instant receipt email with 1 unique license key + always-up-to-date installer link.</div>
+    </section>
+
+    <section id="features" class="wrap">
+      <div class="sec-head">
+        <span class="pill">Everything Inside</span>
+        <h2>One suite. Zero guesswork.</h2>
+        <p>Every registry and device tweak is tracked in your Restore Center so you can inspect or undo changes anytime.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">One-Click Prep</span>
+          <h3>Lock-In Mode &amp; Pre-Game</h3>
+          <p>Close background clutter, clear temp files, and apply your competitive setup right before you queue — with an EAC-safe game watcher that enables 0.5 ms timer resolution automatically while Fortnite runs.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Safe &amp; Reversible</span>
+          <h3>56 Journaled Presets</h3>
+          <p>Apply curated Windows latency, power, memory, and responsiveness presets individually or together. Every edit is saved to your local Restore Center for 1-click rollback.</p>
+        </div>
+        <div class="card">
+          <span class="tag">System Tweaks</span>
+          <h3>Deep Competitive Controls</h3>
+          <p>Boot &amp; timer settings (bcdedit), 0.5 ms Timer Resolution, Deep Power Plan tuning, GPU/NIC MSI Mode, Per-Adapter TCP tuning, Bloat Scheduled Tasks disabler, and Shader Cache Cleaner.</p>
+        </div>
+        <div class="card">
+          <span class="tag">GPU &amp; Display</span>
+          <h3>1-Click NPI &amp; Bundled Profiles</h3>
+          <p>Automatic NVIDIA / AMD / Intel GPU detection, 1-click SHA-256 verified NVIDIA Profile Inspector installer, plus bundled competitive Fortnite &amp; global profiles ready to import.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Custom Resolution</span>
+          <h3>Built-in Auto EDID Override</h3>
+          <p>1-click official CRU v1.5.3 installer unlocks Quick Custom Resolution — type any W×H @ Hz or pick 1080p, 1440p, or 4K presets with automatic EDID backup, 1-click Undo, and instant driver restart.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Always Up To Date</span>
+          <h3>1-Click Automatic Updates</h3>
+          <p>Nyx checks for new releases on launch. Click the top-right UPDATE button to download, SHA-256 verify, install, and restart automatically — your license key stays saved forever.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="resolutions" class="wrap">
+      <div class="sec-head">
+        <span class="pill">Stretched &amp; Native</span>
+        <h2>1080p, 1440p &amp; 4K presets ready to go.</h2>
+        <p>Calculated with VESA CVT-RB timings (same standard as CRU's "Automatic - LCD reduced") and backed up before every write.</p>
+      </div>
+      <div class="card res-tiers">
+        <div class="res-row">
+          <span class="res-label">1080p</span>
+          <span class="res-chip">1720×1080</span>
+          <span class="res-chip">1680×1050</span>
+          <span class="res-chip">1600×1024</span>
+          <span class="res-chip">1440×1080</span>
+          <span class="res-chip">1280×1024</span>
+          <span class="res-chip">1920×1080</span>
+        </div>
+        <div class="res-row">
+          <span class="res-label">1440p</span>
+          <span class="res-chip">2304×1440</span>
+          <span class="res-chip">2240×1400</span>
+          <span class="res-chip">2160×1440</span>
+          <span class="res-chip">1920×1440</span>
+          <span class="res-chip">1720×1440</span>
+          <span class="res-chip">2560×1440</span>
+        </div>
+        <div class="res-row">
+          <span class="res-label">4K</span>
+          <span class="res-chip">3440×2160</span>
+          <span class="res-chip">3200×2160</span>
+          <span class="res-chip">2880×2160</span>
+          <span class="res-chip">2560×2160</span>
+          <span class="res-chip">3840×2160</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="wrap">
+      <div class="price-box">
+        <span class="pill">One-Time Purchase</span>
+        <div class="price">$15 <span>USD · lifetime updates</span></div>
+        <ul class="check-list">
+          <li>1 unique ECDSA P-256 signed license key delivered instantly</li>
+          <li>Always-up-to-date installer + 1-click auto-updater inside Nyx</li>
+          <li>56 journaled presets, Lock-In Mode &amp; full Restore Center</li>
+          <li>1-click CRU + Quick Custom Resolution (1080p / 1440p / 4K)</li>
+          <li>1-click NVIDIA Profile Inspector + bundled Fortnite &amp; global profiles</li>
+          <li>No subscriptions, no telemetry, local-only data storage</li>
+        </ul>
+        <a class="btn btn-primary" href="https://payhip.com/b/C4qnT" target="_blank" rel="noopener">Purchase Nyx Now</a>
+        <p style="margin-top: 14px; font-size: 12px; color: var(--muted);">Already purchased? <a href="https://github.com/startnyx/nyx-releases/releases/latest/download/Nyx-Setup.exe" style="color: var(--champagne); text-decoration: none;">Download latest installer</a></p>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap">
+      <div class="sec-head">
+        <span class="pill">FAQ</span>
+        <h2>Quick answers</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Is Nyx safe with Easy Anti-Cheat (Fortnite)?</summary>
+          <p>Yes. Nyx only reads basic process names for Auto-Mode and applies standard Windows settings and driver profiles. It never injects into games, hooks memory, or modifies game binaries.</p>
+        </details>
+        <details>
+          <summary>Why does Windows SmartScreen say "Windows protected your PC"?</summary>
+          <p>Nyx is a new independent app without a paid EV code-signing certificate yet. Click <strong>More info → Run anyway</strong> to install. Updates inside Nyx are automatically verified with SHA-256 checksums before installing.</p>
+        </details>
+        <details>
+          <summary>Does Nyx work on AMD and Intel GPUs too?</summary>
+          <p>Yes! All Windows tweaks, Lock-In Mode, presets, benchmarks, CRU, and Quick Custom Resolution work on NVIDIA, AMD, and Intel GPUs. NVIDIA Profile Inspector profiles apply only to NVIDIA cards.</p>
+        </details>
+        <details>
+          <summary>How do updates work after I buy?</summary>
+          <p>Whenever a new version launches, Nyx shows an <strong>UPDATE</strong> button in the top bar. Click it once and Nyx downloads, verifies, installs, and restarts automatically — keeping your license key saved.</p>
+        </details>
+        <details>
+          <summary>Can I undo tweaks if I change my mind?</summary>
+          <p>Yes. Nyx logs original values in the Restore Center before applying presets, and Quick Custom Resolution backs up your monitor's EDID so you can revert in 1 click.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2026 Nyx Performance Suite &nbsp;·&nbsp; <a href="https://payhip.com/b/C4qnT" target="_blank" rel="noopener">Store</a> &nbsp;·&nbsp; <a href="https://github.com/startnyx/nyx-releases/releases/latest" target="_blank" rel="noopener">Latest Release</a></p>
+      <p style="margin-top: 6px; opacity: 0.72;">Not affiliated with Epic Games, Fortnite, NVIDIA, or ToastyX. Third-party tools (CRU, NVIDIA Profile Inspector) are downloaded directly from their official sources.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Dynamically display the latest live release version from GitHub Releases manifest.
+    fetch("https://github.com/startnyx/nyx-releases/releases/latest/download/nyx-update.json")
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (d && d.version) {
+          document.getElementById("ver-pill").textContent = `v${d.version} · Windows 10 / 11 (64-bit)`;
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
