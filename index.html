@@ -3,25 +3,31 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Nyx — Competitive Windows &amp; Fortnite Performance Suite</title>
-  <meta name="description" content="Sleek, reversible Windows &amp; Fortnite tuning suite with 56 journaled presets, Lock-In Mode, 1-click CRU &amp; NVIDIA Profile Inspector, Quick Custom Resolution (1080p/1440p/4K), and automatic in-app updates." />
-  <link rel="icon" type="image/png" href="nyx-logo.png" />
+  <title>Nyx — Limited Christmas Edition · Windows &amp; Fortnite Performance Suite</title>
+  <meta name="description" content="Nyx v1.7.2 Limited Christmas Edition — reversible Windows &amp; Fortnite suite with persistent 0.5 ms timer resolution, official Nyx Power Plan, live ON/OFF badges, 8000 Hz Raw Input tester, Battle Beaver &amp; DS4Windows 1-click tools, live CPU/RAM/GPU dashboard, and automatic updates." />
+  <link rel="icon" type="image/png" href="nyx-icon.png" />
+  <meta property="og:title" content="Nyx — Limited Christmas Edition (v1.7.2)" />
+  <meta property="og:description" content="Competitive Windows &amp; Fortnite tuning suite with festive Holiday Liquid Glass UI, persistent 0.5 ms timer, official Nyx Power Plan, 8000 Hz Raw Input tester, and lifetime auto-updates." />
+  <meta property="og:image" content="nyx-dashboard-holiday.png" />
   <style>
     :root {
-      --bg: #06070b;
-      --bg-elev: #0b0d14;
-      --card: rgba(18, 22, 33, 0.72);
-      --card-strong: rgba(23, 28, 42, 0.84);
+      --bg: #060a09;
+      --bg-elev: #0c1411;
+      --card: rgba(16, 22, 19, 0.78);
+      --card-strong: rgba(24, 17, 20, 0.88);
       --rim: rgba(255, 255, 255, 0.14);
-      --rim-hi: rgba(255, 255, 255, 0.34);
-      --text: #f8f9fc;
-      --text-soft: #dce0eb;
-      --muted: #a8b0c2;
-      --champagne: #f0dac9;
-      --champagne-dim: rgba(240, 218, 201, 0.14);
-      --accent: #e4e8f2;
-      --success: #5eeaa0;
-      --success-dim: rgba(94, 234, 160, 0.14);
+      --rim-red: rgba(255, 75, 92, 0.42);
+      --rim-gold: rgba(242, 202, 126, 0.42);
+      --text: #faf8f6;
+      --text-soft: #e6e0dc;
+      --muted: #b0b6b0;
+      --crimson: #ff3b4a;
+      --crimson-deep: #b81122;
+      --crimson-dim: rgba(230, 32, 46, 0.18);
+      --gold: #f2ca7e;
+      --gold-dim: rgba(242, 202, 126, 0.15);
+      --pine: #4fe39c;
+      --pine-dim: rgba(79, 227, 156, 0.15);
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
     }
@@ -30,37 +36,77 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: var(--sans);
-      background: linear-gradient(135deg, #06070b 0%, #0a0c13 50%, #0c0a11 100%);
+      background: linear-gradient(135deg, #060c09 0%, #09130f 44%, #130b0e 78%, #16080b 100%);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.56;
       overflow-x: hidden;
       min-height: 100vh;
     }
 
-    /* Ambient liquid glass refraction orbs */
+    /* Ambient Christmas Liquid Glass Orbs */
     .aurora {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: -2;
       pointer-events: none;
       overflow: hidden;
     }
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.22;
+      filter: blur(90px);
+      opacity: 0.24;
       animation: drift 16s ease-in-out infinite alternate;
     }
-    .orb-1 { width: 620px; height: 420px; top: -160px; right: -120px; background: radial-gradient(circle, #eef2fa, #7d96c4, transparent 70%); }
-    .orb-2 { width: 560px; height: 420px; bottom: -160px; left: -140px; background: radial-gradient(circle, #f6decc, #b89078, transparent 70%); animation-delay: -6s; }
-    .orb-3 { width: 480px; height: 360px; top: 38%; left: 42%; background: radial-gradient(circle, #9bb8f0, #5b4c8c, transparent 70%); opacity: 0.12; animation-delay: -11s; }
+    .orb-1 { width: 660px; height: 460px; top: -180px; right: -130px; background: radial-gradient(circle, #ff2a3a, #9e0f1e, transparent 70%); }
+    .orb-2 { width: 580px; height: 440px; bottom: -170px; left: -140px; background: radial-gradient(circle, #f2ca7e, #a67628, transparent 70%); opacity: 0.18; animation-delay: -5s; }
+    .orb-3 { width: 620px; height: 460px; top: 30%; left: -180px; background: radial-gradient(circle, #2ad682, #0d633a, transparent 70%); opacity: 0.18; animation-delay: -10s; }
+    .orb-4 { width: 520px; height: 380px; bottom: 18%; right: -120px; background: radial-gradient(circle, #ff6b78, #7e1622, transparent 70%); opacity: 0.15; animation-delay: -13s; }
     @keyframes drift {
       from { transform: translate(0, 0) scale(1); }
-      to { transform: translate(40px, -28px) scale(1.08); }
+      to { transform: translate(42px, -30px) scale(1.08); }
     }
 
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    /* Gentle Falling Snow Layer */
+    .snow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .flake {
+      position: absolute;
+      top: -16px;
+      border-radius: 50%;
+      background: #f5faff;
+      opacity: 0.5;
+      animation: snowfall linear infinite;
+    }
+    .flake.gold { background: var(--gold); }
+    @keyframes snowfall {
+      0% { transform: translateY(-20px) translateX(0); opacity: 0; }
+      10% { opacity: var(--o, 0.55); }
+      50% { transform: translateY(50vh) translateX(var(--sway, 24px)); }
+      90% { opacity: var(--o, 0.55); }
+      100% { transform: translateY(105vh) translateX(calc(var(--sway, 24px) * -0.5)); opacity: 0; }
+    }
+
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+
+    /* Limited Christmas Edition Top Ribbon */
+    .promo-bar {
+      background: linear-gradient(90deg, #7d0c18 0%, #c81628 32%, #8e1522 50%, #0f5635 76%, #0b3c25 100%);
+      border-bottom: 1px solid rgba(242, 202, 126, 0.35);
+      text-align: center;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #fff6ec;
+      text-transform: uppercase;
+    }
+    .promo-bar span { color: var(--gold); }
 
     /* Navbar */
     header {
@@ -69,8 +115,15 @@
       z-index: 50;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      background: rgba(6, 7, 11, 0.72);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(8, 12, 10, 0.78);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    header::after {
+      content: "";
+      display: block;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, #ff3b4a 25%, #f2ca7e 50%, #4fe39c 75%, transparent);
+      opacity: 0.78;
     }
     .nav {
       height: 68px;
@@ -79,14 +132,15 @@
       justify-content: space-between;
       gap: 16px;
     }
-    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--text); font-weight: 700; letter-spacing: 0.08em; font-size: 14px; }
-    .brand img { height: 30px; width: auto; }
-    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--text); font-weight: 800; letter-spacing: 0.08em; font-size: 14px; }
+    .brand img.icon { height: 34px; width: 34px; border-radius: 9px; box-shadow: 0 4px 16px rgba(255, 59, 74, 0.3); }
+    .brand small { color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; display: block; line-height: 1; margin-top: 2px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
     .nav-links a { color: var(--muted); text-decoration: none; font-size: 13.5px; font-weight: 500; transition: color 0.18s; }
     .nav-links a:hover { color: #fff; }
-    @media (max-width: 720px) { .nav-links a.hide-sm { display: none; } }
+    @media (max-width: 780px) { .nav-links a.hide-sm { display: none; } }
 
-    /* Buttons & pills */
+    /* Buttons & Pills */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -95,7 +149,7 @@
       padding: 12px 24px;
       border-radius: 14px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
@@ -103,14 +157,17 @@
       color: var(--text);
       background: rgba(255, 255, 255, 0.07);
     }
-    .btn:hover { transform: translateY(-2px); border-color: var(--rim-hi); background: rgba(255, 255, 255, 0.12); }
+    .btn:hover { transform: translateY(-2px); border-color: var(--rim-gold); background: rgba(255, 255, 255, 0.12); }
     .btn-primary {
-      background: linear-gradient(135deg, #ffffff 0%, #f0dac9 100%);
-      color: #090b10;
-      border-color: rgba(255, 255, 255, 0.7);
-      box-shadow: 0 8px 30px rgba(240, 218, 201, 0.22);
+      background: linear-gradient(135deg, #ff3344 0%, #dc1828 55%, #a80f1e 100%);
+      color: #fff;
+      border-color: rgba(255, 165, 174, 0.72);
+      box-shadow: 0 10px 30px rgba(220, 24, 40, 0.36);
     }
-    .btn-primary:hover { background: linear-gradient(135deg, #ffffff 0%, #f7e6d8 100%); box-shadow: 0 12px 38px rgba(240, 218, 201, 0.34); }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #ff4d5c 0%, #eb2234 55%, #bf1424 100%);
+      box-shadow: 0 14px 40px rgba(255, 59, 74, 0.5);
+    }
     .btn-sm { padding: 8px 16px; font-size: 13px; border-radius: 12px; }
 
     .pill {
@@ -125,22 +182,30 @@
       text-transform: uppercase;
       border: 1px solid var(--rim);
       background: rgba(255, 255, 255, 0.06);
-      color: var(--champagne);
+      color: var(--gold);
     }
-    .pill-green { background: var(--success-dim); border-color: rgba(94, 234, 160, 0.45); color: var(--success); }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); box-shadow: 0 0 10px var(--success); }
+    .pill-red { background: var(--crimson-dim); border-color: var(--rim-red); color: #ff9aa3; }
+    .pill-green { background: var(--pine-dim); border-color: rgba(79, 227, 156, 0.45); color: var(--pine); }
+    .pill-gold { background: var(--gold-dim); border-color: var(--rim-gold); color: var(--gold); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pine); box-shadow: 0 0 10px var(--pine); }
 
     /* Hero */
-    .hero { padding: 88px 0 64px; text-align: center; }
-    .hero-logo { height: 118px; width: auto; margin: 0 auto 22px; display: block; filter: drop-shadow(0 10px 30px rgba(240, 218, 201, 0.18)); }
+    .hero { padding: 66px 0 44px; text-align: center; }
+    .hero-logo {
+      height: clamp(130px, 18vw, 195px);
+      width: auto;
+      margin: 0 auto 14px;
+      display: block;
+      filter: drop-shadow(0 14px 40px rgba(255, 42, 60, 0.36));
+    }
     .hero h1 {
-      font-size: clamp(34px, 5.8vw, 62px);
+      font-size: clamp(34px, 5.6vw, 60px);
       line-height: 1.07;
       letter-spacing: -0.03em;
       font-weight: 800;
-      margin: 18px auto 16px;
-      max-width: 820px;
-      background: linear-gradient(180deg, #ffffff 0%, #f0dac9 100%);
+      margin: 16px auto 16px;
+      max-width: 860px;
+      background: linear-gradient(180deg, #ffffff 0%, #fff1e5 55%, #f2ca7e 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -148,20 +213,78 @@
     .hero p.lead {
       font-size: clamp(15.5px, 2vw, 18.5px);
       color: var(--muted);
-      max-width: 660px;
+      max-width: 710px;
       margin: 0 auto 28px;
     }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 24px; }
-    .badges { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-    .meta-line { margin-top: 16px; font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 22px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
+    .meta-line { margin-top: 15px; font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
+
+    /* Showcase Visual Frames */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      margin-top: 10px;
+    }
+    .shot-frame {
+      background: linear-gradient(145deg, rgba(255, 59, 74, 0.25), rgba(255, 255, 255, 0.08), rgba(79, 227, 156, 0.18), rgba(242, 202, 126, 0.28));
+      padding: 1.5px;
+      border-radius: 22px;
+      box-shadow: 0 26px 80px rgba(0, 0, 0, 0.55);
+    }
+    .shot-inner {
+      background: #070d0b;
+      border-radius: 20.5px;
+      overflow: hidden;
+      position: relative;
+    }
+    .shot-inner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .shot-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 20px;
+      background: rgba(10, 16, 13, 0.92);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+    .shot-cap strong { color: #fff; }
+    .shot-cap span { font-family: var(--mono); font-size: 11.5px; color: var(--gold); }
 
     /* Sections */
-    section { padding: 56px 0; }
+    section { padding: 54px 0; }
     .sec-head { text-align: center; margin-bottom: 34px; }
-    .sec-head h2 { font-size: clamp(26px, 3.6vw, 38px); font-weight: 700; letter-spacing: -0.02em; margin-top: 10px; }
-    .sec-head p { color: var(--muted); max-width: 600px; margin: 10px auto 0; font-size: 15px; }
+    .sec-head h2 { font-size: clamp(26px, 3.6vw, 38px); font-weight: 800; letter-spacing: -0.02em; margin-top: 10px; color: #fff; }
+    .sec-head p { color: var(--muted); max-width: 640px; margin: 10px auto 0; font-size: 15px; }
 
-    /* Glass cards */
+    /* What's New Holiday Strip */
+    .whats-new {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 920px) { .whats-new { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .whats-new { grid-template-columns: 1fr; } }
+    .wn-card {
+      background: var(--card);
+      border: 1px solid var(--rim-gold);
+      border-radius: 18px;
+      padding: 18px;
+      backdrop-filter: blur(16px);
+    }
+    .wn-card .k { font-family: var(--mono); font-size: 10.5px; color: var(--pine); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+    .wn-card h4 { font-size: 15px; margin: 6px 0 4px; color: #fff; }
+    .wn-card p { font-size: 12.8px; color: var(--muted); }
+
+    /* Feature Grid */
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
@@ -169,45 +292,55 @@
     .card {
       background: var(--card);
       border: 1px solid var(--rim);
-      border-top-color: rgba(255, 255, 255, 0.28);
+      border-top-color: rgba(255, 110, 124, 0.34);
       border-radius: 20px;
       padding: 22px;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3);
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .card:hover { transform: translateY(-3px); border-color: var(--rim-hi); }
-    .card .tag { font-size: 10.5px; font-family: var(--mono); color: var(--champagne); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; display: block; }
+    .card:hover { transform: translateY(-3px); border-color: var(--rim-gold); }
+    .card .tag { font-size: 10.5px; font-family: var(--mono); color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; display: block; }
     .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; color: #fff; }
-    .card p { font-size: 13.8px; color: var(--muted); }
+    .card p { font-size: 13.7px; color: var(--muted); }
 
-    /* Pricing highlight card */
-    .price-box {
-      max-width: 680px;
-      margin: 0 auto;
-      background: var(--card-strong);
-      border: 1px solid rgba(240, 218, 201, 0.42);
-      border-radius: 24px;
-      padding: 36px 32px;
-      text-align: center;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), 0 0 60px rgba(240, 218, 201, 0.08);
-      backdrop-filter: blur(22px);
-    }
-    .price { font-size: 52px; font-weight: 800; color: #fff; letter-spacing: -0.03em; margin: 12px 0 4px; }
-    .price span { font-size: 15px; font-weight: 500; color: var(--muted); }
-    .check-list { list-style: none; text-align: left; max-width: 440px; margin: 22px auto 26px; display: grid; gap: 10px; }
-    .check-list li { display: flex; gap: 10px; font-size: 14px; color: var(--text-soft); }
-    .check-list li::before { content: "✓"; color: var(--success); font-weight: 800; flex-shrink: 0; }
-
-    /* Resolution pills showcase */
-    .res-tiers { display: grid; gap: 12px; max-width: 780px; margin: 0 auto; }
+    /* Resolution Tiers */
+    .res-tiers { display: grid; gap: 12px; max-width: 820px; margin: 0 auto; }
     .res-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .res-label { width: 56px; font-family: var(--mono); font-size: 12px; color: var(--champagne); font-weight: 700; }
+    .res-label { width: 56px; font-family: var(--mono); font-size: 12px; color: var(--gold); font-weight: 700; }
     .res-chip { padding: 6px 12px; border-radius: 10px; font-family: var(--mono); font-size: 12.5px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--rim); color: var(--text-soft); }
 
+    /* Pricing Box */
+    .price-box {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card-strong);
+      border: 1px solid var(--rim-red);
+      border-radius: 26px;
+      padding: 38px 32px;
+      text-align: center;
+      box-shadow: 0 26px 80px rgba(0, 0, 0, 0.5), 0 0 80px rgba(220, 24, 40, 0.14);
+      backdrop-filter: blur(22px);
+      position: relative;
+      overflow: hidden;
+    }
+    .price-box::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ff3b4a, #f2ca7e, #4fe39c);
+    }
+    .price-icon { width: 64px; height: 64px; border-radius: 16px; margin: 0 auto 14px; display: block; box-shadow: 0 10px 26px rgba(255, 59, 74, 0.35); }
+    .price { font-size: 54px; font-weight: 800; color: #fff; letter-spacing: -0.03em; margin: 10px 0 4px; }
+    .price span { font-size: 15px; font-weight: 500; color: var(--muted); }
+    .check-list { list-style: none; text-align: left; max-width: 490px; margin: 22px auto 26px; display: grid; gap: 10px; }
+    .check-list li { display: flex; gap: 10px; font-size: 14px; color: var(--text-soft); }
+    .check-list li::before { content: "✓"; color: var(--pine); font-weight: 800; flex-shrink: 0; }
+
     /* FAQ */
-    .faq { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+    .faq { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
     details {
       background: var(--card);
       border: 1px solid var(--rim);
@@ -217,18 +350,18 @@
     }
     summary { font-weight: 600; font-size: 15px; cursor: pointer; color: #fff; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; color: var(--champagne); font-size: 20px; font-weight: 400; }
+    summary::after { content: "+"; color: var(--gold); font-size: 20px; font-weight: 400; }
     details[open] summary::after { content: "−"; }
     details p { margin-top: 10px; font-size: 13.8px; color: var(--muted); }
 
     footer {
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 28px 0 40px;
+      padding: 28px 0 42px;
       text-align: center;
       font-size: 12.5px;
       color: var(--muted);
     }
-    footer a { color: var(--champagne); text-decoration: none; }
+    footer a { color: var(--gold); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
   </style>
 </head>
@@ -237,15 +370,25 @@
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+  <div class="snow" id="snow-layer" aria-hidden="true"></div>
+
+  <div class="promo-bar">
+    ❄ Limited Christmas Edition &nbsp;·&nbsp; <span>Red Santa-Hat UI &amp; Falling Snow</span> &nbsp;·&nbsp; Now on <span id="top-ver">v1.7.2</span> &nbsp;·&nbsp; Lifetime Free Updates ❄
   </div>
 
   <header>
     <div class="wrap nav">
       <a class="brand" href="#top">
-        <img src="nyx-logo.png" alt="Nyx Logo" />
-        <span>NYX</span>
+        <img class="icon" src="nyx-icon.png" alt="Nyx Holiday Icon" />
+        <div>
+          <span>NYX</span>
+          <small>Christmas Edition</small>
+        </div>
       </a>
       <nav class="nav-links">
+        <a class="hide-sm" href="#preview">Preview</a>
         <a class="hide-sm" href="#features">Features</a>
         <a class="hide-sm" href="#resolutions">Custom Res</a>
         <a class="hide-sm" href="#faq">FAQ</a>
@@ -256,70 +399,145 @@
 
   <main id="top">
     <section class="hero wrap">
-      <img class="hero-logo" src="nyx-logo.png" alt="Nyx Performance Suite" />
-      <div class="pill pill-green"><span class="dot"></span> <span id="ver-pill">v1.1.1 · Windows 10 / 11 (64-bit)</span></div>
-      <h1>Built for Competitive Fortnite &amp; Low-Latency Windows.</h1>
+      <img class="hero-logo" src="nyx-logo.png" alt="Nyx Christmas Edition Santa-Hat Logo" />
+      <div class="badges" style="margin-bottom: 10px;">
+        <span class="pill pill-red">❄ Limited Holiday Theme</span>
+        <span class="pill pill-green"><span class="dot"></span> <span id="ver-pill">v1.7.2 · Windows 10 / 11 (64-bit)</span></span>
+      </div>
+      <h1>Competitive Fortnite Tuning, Dressed for the Holidays.</h1>
       <p class="lead">
-        A sleek Liquid Glass performance suite with 56 reversible presets, Lock-In Mode, 1-click CRU &amp; NVIDIA Profile Inspector setup, automatic custom resolutions, and lifetime in-app updates.
+        Nyx combines a limited-edition Crimson, Pine &amp; Gold Liquid Glass theme with real low-latency engineering: persistent <strong>0.5 ms</strong> timer resolution (even after closing), the official <strong>Nyx Power Plan</strong>, live <strong>ON / OFF</strong> badges on every tweak, an <strong>8000 Hz Raw Input</strong> tester, and 1-click auto-downloads.
       </p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://payhip.com/b/C4qnT" target="_blank" rel="noopener">Buy Nyx — Instant Key Delivery</a>
-        <a class="btn" href="#features">Explore Features</a>
+        <a class="btn" href="#preview">See the Holiday App</a>
       </div>
       <div class="badges">
-        <span class="pill">EAC-Safe · No Injection</span>
+        <span class="pill pill-green">EAC-Safe · Zero Injection</span>
+        <span class="pill">Persists After Exit</span>
         <span class="pill">Journaled &amp; Reversible</span>
-        <span class="pill">Auto In-App Updates</span>
-        <span class="pill">ECDSA P-256 License Keys</span>
+        <span class="pill">1-Click Auto-Updates</span>
       </div>
-      <div class="meta-line">Instant receipt email with 1 unique license key + always-up-to-date installer link.</div>
+      <div class="meta-line">Instant receipt email with 1 unique ECDSA P-256 key + always-latest installer link.</div>
+    </section>
+
+    <section id="preview" class="wrap">
+      <div class="sec-head">
+        <span class="pill pill-red">Holiday Edition Visuals</span>
+        <h2>Inside Nyx v1.7.2</h2>
+        <p>A complete midnight-pine &amp; candy-apple crimson redesign with gently falling snow, Santa-hat branding, and sharp symmetrical live telemetry.</p>
+      </div>
+      <div class="showcase-grid">
+        <div class="shot-frame">
+          <div class="shot-inner">
+            <img src="nyx-dashboard-holiday.png" alt="Nyx Christmas Edition Command Overview Dashboard" />
+            <div class="shot-cap">
+              <div><strong>Command Overview Dashboard</strong> — Task Manager–accurate CPU Utility %, exact physical RAM %, &amp; live NVIDIA GPU load/VRAM/°C/MHz</div>
+              <span>LIVE 1S TELEMETRY · 0.5 MS BADGE</span>
+            </div>
+          </div>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-inner">
+            <img src="nyx-input-holiday.png" alt="Nyx 8000 Hz Raw Input Tester and Controller Suite" />
+            <div class="shot-cap">
+              <div><strong>8000 Hz Raw Input &amp; Controller Tester</strong> — Uncoalesced WM_INPUT polling rate for Mouse, Keyboard &amp; Xbox / PS4 / PS5 controllers</div>
+              <span>125–8000 HZ · DRIFT &amp; DEADZONE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" style="padding-top: 20px;">
+      <div class="sec-head">
+        <span class="pill pill-gold">New in Holiday Update</span>
+        <h2>Built faster, sharper &amp; easier.</h2>
+      </div>
+      <div class="whats-new">
+        <div class="wn-card">
+          <span class="k">● Always On</span>
+          <h4>0.5 ms After You Close</h4>
+          <p>Lightweight headless <code>--timer-daemon</code> + Win11 global flag keeps 0.5 ms active even when Nyx is closed &amp; after reboot.</p>
+        </div>
+        <div class="wn-card">
+          <span class="k">● Official Plan</span>
+          <h4>Nyx Power Plan</h4>
+          <p>1-click built-in competitive plan (Intel &amp; AMD safe) with 20 tuned AC settings — also integrated into Lock-In Mode.</p>
+        </div>
+        <div class="wn-card">
+          <span class="k">● Live Status</span>
+          <h4>ON / OFF Tweak Badges</h4>
+          <p>Every preset, bcdedit row, System Tweak, and Controller tweak shows live <strong>● ON</strong> / <strong>◐ PARTIAL</strong> / <strong>○ OFF</strong> pills.</p>
+        </div>
+        <div class="wn-card">
+          <span class="k">● 8K Raw Input</span>
+          <h4>True 4K / 8K Hz Tester</h4>
+          <p>Dedicated Raw Input thread accurately reads 125–8000 Hz mice, keyboards, and overclocked Battle Beaver / DS4 / DualSense pads.</p>
+        </div>
+      </div>
     </section>
 
     <section id="features" class="wrap">
       <div class="sec-head">
         <span class="pill">Everything Inside</span>
         <h2>One suite. Zero guesswork.</h2>
-        <p>Every registry and device tweak is tracked in your Restore Center so you can inspect or undo changes anytime.</p>
+        <p>Every change persists after closing Nyx and is logged in your local Restore Center so you can undo anytime.</p>
       </div>
       <div class="grid">
         <div class="card">
-          <span class="tag">One-Click Prep</span>
-          <h3>Lock-In Mode &amp; Pre-Game</h3>
-          <p>Close background clutter, clear temp files, and apply your competitive setup right before you queue — with an EAC-safe game watcher that enables 0.5 ms timer resolution automatically while Fortnite runs.</p>
+          <span class="tag">Pre-Launch</span>
+          <h3>Lock-In Mode &amp; Readiness Score</h3>
+          <p>Closes background clutter (strictly protecting Fortnite &amp; EasyAntiCheat), flushes temp files, activates the official <strong>Nyx Power Plan</strong>, and scores your PC 0–100.</p>
         </div>
         <div class="card">
           <span class="tag">Safe &amp; Reversible</span>
           <h3>56 Journaled Presets</h3>
-          <p>Apply curated Windows latency, power, memory, and responsiveness presets individually or together. Every edit is saved to your local Restore Center for 1-click rollback.</p>
+          <p>Apply curated Windows latency, memory, input, and network presets individually or together with live <strong>ON / OFF</strong> badges and 1-click Restore Center rollback.</p>
         </div>
         <div class="card">
           <span class="tag">System Tweaks</span>
           <h3>Deep Competitive Controls</h3>
-          <p>Boot &amp; timer settings (bcdedit), 0.5 ms Timer Resolution, Deep Power Plan tuning, GPU/NIC MSI Mode, Per-Adapter TCP tuning, Bloat Scheduled Tasks disabler, and Shader Cache Cleaner.</p>
+          <p>bcdedit boot settings, persistent 0.5 ms Timer Resolution, Device Power Saving off, GPU/NIC MSI Mode, Per-Adapter TCP tuning, Bloat Tasks disabler, and Shader Cleaner.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Controller Suite</span>
+          <h3>1-Click Controller Tools</h3>
+          <p>Dedicated Controller tab with Guide Button popup off, USB Suspend off, Game Mode on, plus 1-click auto-downloaders for <strong>Battle Beaver (signed OC)</strong>, <strong>DS4Windows</strong> &amp; <strong>hidusbf</strong>.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Input Tester</span>
+          <h3>Mouse, KB &amp; Controller (8 kHz)</h3>
+          <p>Full-desk uncoalesced <code>WM_INPUT</code> polling rate test (125–8000 Hz), double-click switch check, dual stick visualizers, triggers, raw hex buttons, and deadzone recommender.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Network &amp; Ping</span>
+          <h3>UDP DNS Switcher &amp; Ping Monitor</h3>
+          <p>Real UDP/53 DNS speed benchmark with physical adapter picker &amp; 1-click PowerShell switcher, Bufferbloat grading, and live AWS Fortnite region TCP-443 ping monitor.</p>
         </div>
         <div class="card">
           <span class="tag">GPU &amp; Display</span>
           <h3>1-Click NPI &amp; Bundled Profiles</h3>
-          <p>Automatic NVIDIA / AMD / Intel GPU detection, 1-click SHA-256 verified NVIDIA Profile Inspector installer, plus bundled competitive Fortnite &amp; global profiles ready to import.</p>
+          <p>Live NVIDIA GPU load/VRAM/°C/MHz telemetry, 1-click SHA-256 verified NVIDIA Profile Inspector auto-launch, bundled Fortnite &amp; global profiles, plus 15s auto-revert Hz switcher.</p>
         </div>
         <div class="card">
           <span class="tag">Custom Resolution</span>
           <h3>Built-in Auto EDID Override</h3>
-          <p>1-click official CRU v1.5.3 installer unlocks Quick Custom Resolution — type any W×H @ Hz or pick 1080p, 1440p, or 4K presets with automatic EDID backup, 1-click Undo, and instant driver restart.</p>
+          <p>1-click official CRU v1.5.3 installer unlocks Quick Custom Resolution — enter any W×H @ Hz or pick 1080p/1440p/4K presets, sync directly to Fortnite, with 1-click Undo.</p>
         </div>
         <div class="card">
           <span class="tag">Always Up To Date</span>
-          <h3>1-Click Automatic Updates</h3>
-          <p>Nyx checks for new releases on launch. Click the top-right UPDATE button to download, SHA-256 verify, install, and restart automatically — your license key stays saved forever.</p>
+          <h3>1-Click Auto-Updates &amp; Health Hub</h3>
+          <p>Automatic startup update detection with SHA-256 verified silent install &amp; restart, plus Flush DNS, Winsock reset, SFC, DISM, and Before-vs-After Benchmarks.</p>
         </div>
       </div>
     </section>
 
     <section id="resolutions" class="wrap">
       <div class="sec-head">
-        <span class="pill">Stretched &amp; Native</span>
+        <span class="pill pill-gold">Stretched &amp; Native</span>
         <h2>1080p, 1440p &amp; 4K presets ready to go.</h2>
-        <p>Calculated with VESA CVT-RB timings (same standard as CRU's "Automatic - LCD reduced") and backed up before every write.</p>
+        <p>Calculated with VESA CVT-RB timings, backed up before every write, and synced to Fortnite's <code>GameUserSettings.ini</code> in 1 click.</p>
       </div>
       <div class="card res-tiers">
         <div class="res-row">
@@ -353,18 +571,20 @@
 
     <section id="pricing" class="wrap">
       <div class="price-box">
-        <span class="pill">One-Time Purchase</span>
+        <img class="price-icon" src="nyx-icon.png" alt="Nyx Christmas Badge Icon" />
+        <span class="pill pill-red">❄ Holiday Edition · One-Time Purchase</span>
         <div class="price">$15 <span>USD · lifetime updates</span></div>
         <ul class="check-list">
           <li>1 unique ECDSA P-256 signed license key delivered instantly</li>
-          <li>Always-up-to-date installer + 1-click auto-updater inside Nyx</li>
-          <li>56 journaled presets, Lock-In Mode &amp; full Restore Center</li>
-          <li>1-click CRU + Quick Custom Resolution (1080p / 1440p / 4K)</li>
-          <li>1-click NVIDIA Profile Inspector + bundled Fortnite &amp; global profiles</li>
+          <li>Limited Christmas Edition theme + all future seasonal &amp; feature updates</li>
+          <li>Persistent 0.5 ms timer resolution + official <strong>Nyx Power Plan</strong></li>
+          <li>56 journaled presets with live <strong>ON / OFF</strong> badges &amp; full Restore Center</li>
+          <li>8000 Hz Raw Input tester + Battle Beaver, DS4Windows &amp; hidusbf auto-downloads</li>
+          <li>1-click CRU, Quick Custom Res (1080p/1440p/4K) &amp; NVIDIA Profile Inspector</li>
           <li>No subscriptions, no telemetry, local-only data storage</li>
         </ul>
-        <a class="btn btn-primary" href="https://payhip.com/b/C4qnT" target="_blank" rel="noopener">Purchase Nyx Now</a>
-        <p style="margin-top: 14px; font-size: 12px; color: var(--muted);">Already purchased? <a href="https://github.com/startnyx/nyx-releases/releases/latest/download/Nyx-Setup.exe" style="color: var(--champagne); text-decoration: none;">Download latest installer</a></p>
+        <a class="btn btn-primary" href="https://payhip.com/b/C4qnT" target="_blank" rel="noopener">Get Nyx Holiday Edition</a>
+        <p style="margin-top: 14px; font-size: 12px; color: var(--muted);">Already purchased? <a href="https://github.com/startnyx/nyx-releases/releases/latest/download/Nyx-Setup.exe" style="color: var(--gold); text-decoration: none;">Download latest installer</a></p>
       </div>
     </section>
 
@@ -375,24 +595,28 @@
       </div>
       <div class="faq">
         <details open>
-          <summary>Is Nyx safe with Easy Anti-Cheat (Fortnite)?</summary>
-          <p>Yes. Nyx only reads basic process names for Auto-Mode and applies standard Windows settings and driver profiles. It never injects into games, hooks memory, or modifies game binaries.</p>
+          <summary>Do tweaks stay ON after I close Nyx?</summary>
+          <p>Yes! All 56 presets, System Tweaks, Controller Tweaks, <strong>Nyx Power Plan</strong>, DNS, and custom resolutions are applied directly to Windows and persist after closing and rebooting. Even <strong>0.5 ms Timer Resolution</strong> stays active after exit via a tiny zero-UI background helper (<code>--timer-daemon</code>) and the Windows 11 global timer flag.</p>
         </details>
         <details>
-          <summary>Why does Windows SmartScreen say "Windows protected your PC"?</summary>
-          <p>Nyx is a new independent app without a paid EV code-signing certificate yet. Click <strong>More info → Run anyway</strong> to install. Updates inside Nyx are automatically verified with SHA-256 checksums before installing.</p>
+          <summary>Is Nyx safe with Fortnite &amp; Easy Anti-Cheat?</summary>
+          <p>Yes. Nyx contains zero memory reading/writing, zero DLL injection, zero hooks, and zero macros. It explicitly protects <code>EasyAntiCheat</code>, <code>BEService</code>, and <code>Fortnite</code>, refuses to run Lock-In Mode mid-match, and ships with Strict Zero-Risk Mode ON by default.</p>
         </details>
         <details>
-          <summary>Does Nyx work on AMD and Intel GPUs too?</summary>
-          <p>Yes! All Windows tweaks, Lock-In Mode, presets, benchmarks, CRU, and Quick Custom Resolution work on NVIDIA, AMD, and Intel GPUs. NVIDIA Profile Inspector profiles apply only to NVIDIA cards.</p>
+          <summary>Does the Input Tester support 4000 Hz &amp; 8000 Hz mice and controllers?</summary>
+          <p>Yes. Nyx runs an uncoalesced Win32 Raw Input (<code>WM_INPUT</code>) background thread with a sliding-window packet counter so 125 / 250 / 500 / 1000 / 2000 / 4000 / 8000 Hz mice, keyboards, and overclocked controllers report accurately.</p>
         </details>
         <details>
-          <summary>How do updates work after I buy?</summary>
-          <p>Whenever a new version launches, Nyx shows an <strong>UPDATE</strong> button in the top bar. Click it once and Nyx downloads, verifies, installs, and restarts automatically — keeping your license key saved.</p>
+          <summary>Are PlayStation (PS4 / PS5) &amp; Battle Beaver controllers supported?</summary>
+          <p>Yes! Nyx detects both Xbox (XInput) and PlayStation/HID controllers natively, and includes 1-click auto-downloaders for <strong>Battle Beaver's Microsoft-signed hidusbf utility</strong> (works with Windows 11 Secure Boot ON), <strong>DS4Windows</strong>, and <strong>LordOfMice hidusbf</strong>.</p>
         </details>
         <details>
-          <summary>Can I undo tweaks if I change my mind?</summary>
-          <p>Yes. Nyx logs original values in the Restore Center before applying presets, and Quick Custom Resolution backs up your monitor's EDID so you can revert in 1 click.</p>
+          <summary>Why does Windows SmartScreen show a warning on install?</summary>
+          <p>Nyx is a new independent app without a paid EV code-signing certificate yet. Click <strong>More info → Run anyway</strong> to install. In-app updates are always SHA-256 verified before installing.</p>
+        </details>
+        <details>
+          <summary>Can I undo tweaks anytime?</summary>
+          <p>Yes. Every preset and registry change is saved to your local Restore Center, Quick Custom Resolution backs up your monitor's EDID, and switching to the Nyx Power Plan saves your previous plan automatically.</p>
         </details>
       </div>
     </section>
@@ -401,17 +625,35 @@
   <footer>
     <div class="wrap">
       <p>&copy; 2026 Nyx Performance Suite &nbsp;·&nbsp; <a href="https://payhip.com/b/C4qnT" target="_blank" rel="noopener">Store</a> &nbsp;·&nbsp; <a href="https://github.com/startnyx/nyx-releases/releases/latest" target="_blank" rel="noopener">Latest Release</a></p>
-      <p style="margin-top: 6px; opacity: 0.72;">Not affiliated with Epic Games, Fortnite, NVIDIA, or ToastyX. Third-party tools (CRU, NVIDIA Profile Inspector) are downloaded directly from their official sources.</p>
+      <p style="margin-top: 6px; opacity: 0.72;">Not affiliated with Epic Games, Fortnite, NVIDIA, Battle Beaver Customs, or ToastyX. Third-party utilities are downloaded directly from their official sources.</p>
     </div>
   </footer>
 
   <script>
-    // Dynamically display the latest live release version from GitHub Releases manifest.
+    // Soft falling snow particles
+    const snow = document.getElementById("snow-layer");
+    const count = window.innerWidth < 640 ? 22 : 42;
+    for (let i = 0; i < count; i++) {
+      const f = document.createElement("div");
+      const size = 2 + Math.random() * 4.5;
+      f.className = "flake" + (i % 7 === 0 ? " gold" : "");
+      f.style.width = size + "px";
+      f.style.height = size + "px";
+      f.style.left = (Math.random() * 100) + "vw";
+      f.style.setProperty("--o", (0.25 + Math.random() * 0.48).toFixed(2));
+      f.style.setProperty("--sway", ((Math.random() - 0.5) * 70).toFixed(0) + "px");
+      f.style.animationDuration = (9 + Math.random() * 12).toFixed(1) + "s";
+      f.style.animationDelay = (-Math.random() * 18).toFixed(1) + "s";
+      snow.appendChild(f);
+    }
+
+    // Dynamically display latest live release version from GitHub Releases manifest.
     fetch("https://github.com/startnyx/nyx-releases/releases/latest/download/nyx-update.json")
       .then(r => r.ok ? r.json() : null)
       .then(d => {
         if (d && d.version) {
           document.getElementById("ver-pill").textContent = `v${d.version} · Windows 10 / 11 (64-bit)`;
+          document.getElementById("top-ver").textContent = `v${d.version}`;
         }
       })
       .catch(() => {});
