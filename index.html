@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -390,6 +390,7 @@
       <nav class="nav-links">
         <a class="hide-sm" href="#preview">Preview</a>
         <a class="hide-sm" href="#features">Features</a>
+        <a class="hide-sm" href="#nyx-music" style="color: #d8a6ff; font-weight: 700;">Nyx Music</a>
         <a class="hide-sm" href="#resolutions">Custom Res</a>
         <a class="hide-sm" href="#faq">FAQ</a>
         <a class="btn btn-primary btn-sm" href="https://payhip.com/b/C4qnT" target="_blank" rel="noopener">Get Nyx</a>
@@ -589,6 +590,44 @@
       </div>
     </section>
 
+    <section id="nyx-music" class="wrap">
+      <div class="sec-head">
+        <span class="pill" style="background: rgba(168, 85, 247, 0.16); border-color: rgba(192, 132, 252, 0.45); color: #d8a6ff;">♫ Companion App · Pure Rust Audio</span>
+        <h2>Meet Nyx Music</h2>
+        <p>Zero-bloat native Rust desktop music client for <strong>Apple Music &amp; Spotify</strong> — engineered so listening while gaming never costs you FPS or frame times.</p>
+      </div>
+      <div class="grid" style="margin-bottom: 26px;">
+        <div class="card" style="border-top-color: rgba(192, 132, 252, 0.5);">
+          <span class="tag" style="color: #d8a6ff;">Zero FPS Impact</span>
+          <h3>Pure Rust + Auto Gaming Mode</h3>
+          <p>Single lightweight native <code>.exe</code> (no Electron or Chromium bloat). Auto-detects fullscreen games, pauses animations &amp; visualizer, drops to System Tray, and lowers process priority automatically.</p>
+        </div>
+        <div class="card" style="border-top-color: rgba(192, 132, 252, 0.5);">
+          <span class="tag" style="color: #d8a6ff;">Studio Audio DSP</span>
+          <h3>Smart Crossfade &amp; 10-Band EQ</h3>
+          <p>Dual-deck gapless WASAPI engine with 4-beat phrase-aligned <strong>Smart Adaptive Mix</strong>, DJ Bass-Swap transitions, Best Mix BPM/energy queue sorting, 10-band parametric EQ, &amp; -14 LUFS leveling.</p>
+        </div>
+        <div class="card" style="border-top-color: rgba(192, 132, 252, 0.5);">
+          <span class="tag" style="color: #d8a6ff;">All Your Music</span>
+          <h3>Apple Music, Spotify &amp; Synced Lyrics</h3>
+          <p>Apple Music catalog + MusicKit library, Spotify PKCE + Connect, Local FLAC/MP3/M4A drag-and-drop, real-time <strong>Synced Lyrics</strong> (LRCLIB), Discord Rich Presence, Last.fm, &amp; Global Media Keys.</p>
+        </div>
+      </div>
+      <div class="price-box" style="border-color: rgba(192, 132, 252, 0.5); box-shadow: 0 26px 80px rgba(0, 0, 0, 0.5), 0 0 80px rgba(168, 85, 247, 0.16);">
+        <span class="pill pill-green"><span class="dot"></span> <span id="music-ver-pill">v1.0.0 · Windows 10 / 11 (64-bit)</span></span>
+        <div class="price" style="font-size: 44px;">Nyx Music <span>· ECDSA P-256 License</span></div>
+        <ul class="check-list">
+          <li>1 unique ECDSA P-256 signed license key (<code>NM2-...</code>) delivered instantly via Payhip</li>
+          <li>Apple Music &amp; Spotify unified client + Local lossless FLAC/WAV/MP3 playback</li>
+          <li>Dual-deck Smart Adaptive Crossfade, DJ Bass-Swap, &amp; 10-Band Parametric EQ</li>
+          <li>Dynamic artwork-reactive UI, real-time Synced Lyrics, Discord RPC &amp; scrobbling</li>
+          <li>Automatic Gaming Mode, System Tray, Global Media Keys &amp; 1-click SHA-256 auto-updates</li>
+        </ul>
+        <a id="nyx-music-buy-btn" class="btn btn-primary" style="background: linear-gradient(135deg, #a855f7 0%, #7e22ce 55%, #ec4899 100%); border-color: rgba(216, 180, 254, 0.72); box-shadow: 0 10px 30px rgba(168, 85, 247, 0.36);" href="https://payhip.com/b/C4qnT" target="_blank" rel="noopener">Get Nyx Music — Instant Key Delivery</a>
+        <p style="margin-top: 14px; font-size: 12px; color: var(--muted);">Already purchased? <a href="https://github.com/startnyx/nyx-music-releases/releases/latest/download/NyxMusic-Setup.exe" style="color: #d8a6ff; text-decoration: none;">Download latest Nyx Music installer</a></p>
+      </div>
+    </section>
+
     <section id="faq" class="wrap">
       <div class="sec-head">
         <span class="pill">FAQ</span>
@@ -655,6 +694,17 @@
         if (d && d.version) {
           document.getElementById("ver-pill").textContent = `v${d.version} · Windows 10 / 11 (64-bit)`;
           document.getElementById("top-ver").textContent = `v${d.version}`;
+        }
+      })
+      .catch(() => {});
+
+    // Dynamically display latest Nyx Music live release version from GitHub Releases manifest.
+    fetch("https://github.com/startnyx/nyx-music-releases/releases/latest/download/nyx-music-update.json")
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (d && d.version) {
+          const el = document.getElementById("music-ver-pill");
+          if (el) el.textContent = `v${d.version} · Windows 10 / 11 (64-bit)`;
         }
       })
       .catch(() => {});
