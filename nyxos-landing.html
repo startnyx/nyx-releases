@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NyxOS — Competitive Gaming Windows 11 Base</title>
+  <link rel="icon" type="image/png" href="nyx-logo-chrome.png" />
+  <style>
+    :root {
+      --bg: #06070a;
+      --card: rgba(18, 20, 27, 0.85);
+      --rim: rgba(220, 232, 250, 0.22);
+      --text: #f2f4f8;
+      --muted: #98a1b3;
+      --accent: #dce8fa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #121724 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; font-weight: 800; letter-spacing: 0.08em; }
+    .brand img { height: 34px; }
+    .btn {
+      display: inline-block; padding: 12px 24px; border-radius: 12px;
+      text-decoration: none; font-weight: 700; transition: 0.2s;
+      border: 1px solid var(--rim); color: #fff; background: rgba(255,255,255,0.05);
+    }
+    .btn-primary { background: #e8edf7; color: #08090d; border-color: #fff; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(220,232,250,0.25); }
+    .hero { text-align: center; padding: 72px 0 48px; }
+    .hero img.logo { max-width: 320px; width: 70%; margin-bottom: 18px; }
+    .hero h1 { font-size: clamp(32px, 5vw, 54px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .hero p { max-width: 680px; margin: 0 auto 28px; color: var(--muted); font-size: 17px; }
+    .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 44px 0 64px; }
+    .shot { background: var(--card); border: 1px solid var(--rim); border-radius: 18px; overflow: hidden; }
+    .shot img { width: 100%; display: block; }
+    .shot span { display: block; padding: 12px 16px; font-size: 13px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-bottom: 64px; }
+    .card { background: var(--card); border: 1px solid var(--rim); border-radius: 18px; padding: 24px; }
+    .card h3 { font-size: 17px; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .price-box {
+      max-width: 680px; margin: 0 auto 72px; text-align: center;
+      background: var(--card); border: 1px solid var(--rim); border-radius: 24px; padding: 40px 28px;
+    }
+    .price { font-size: 52px; font-weight: 800; margin: 10px 0 6px; }
+    .price span { font-size: 15px; color: var(--muted); font-weight: 500; }
+    footer { text-align: center; padding: 28px 0 44px; color: var(--muted); font-size: 12.5px; border-top: 1px solid rgba(255,255,255,0.06); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#"><img src="nyx-logo-chrome.png" alt="NyxOS" />NYXOS</a>
+      <a class="btn btn-primary" href="https://payhip.com/b/2VMZC" target="_blank" rel="noopener">Get NyxOS</a>
+    </nav>
+
+    <section class="hero">
+      <img class="logo" src="nyx-logo-chrome.png" alt="NYX Chrome Logo" />
+      <h1>Clean Windows 11.<br/>Built for Competitive Gaming.</h1>
+      <p>Strip OneDrive, Copilot, Widgets, and bloatware in one click—with a full Liquid-Chrome Nyx UI revamp, fullscreen boot animation, and 100% anti-cheat safety for Fortnite, Valorant, and CS2.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://payhip.com/b/2VMZC" target="_blank" rel="noopener">Buy NyxOS — Instant Download</a>
+        <a class="btn" href="#previews">See Inside NyxOS</a>
+      </div>
+    </section>
+
+    <section id="previews" class="gallery">
+      <div class="shot"><img src="preview_bootsplash.png" alt="NyxOS Boot Animation" /><span>1.85s Fullscreen Liquid-Chrome Boot Animation (0 MB RAM after exit)</span></div>
+      <div class="shot"><img src="preview_desktop_shell.png" alt="NyxOS Clean Desktop" /><span>Clean Obsidian-Chrome Desktop, Floating Taskbar & OEM Branding</span></div>
+      <div class="shot"><img src="preview_installer_ui.png" alt="One-Click Installers" /><span>One-Click PC Installer (Keeps Files) + Bootable Win11 Pro ISO Builder</span></div>
+    </section>
+
+    <section class="grid">
+      <div class="card"><h3>One-Click Install</h3><p>Apply NyxOS to your current Windows 11 PC in ~2 minutes without deleting any files—or build a clean bootable Windows 11 Pro USB ISO.</p></div>
+      <div class="card"><h3>No MS Account / No OneDrive</h3><p>Unattended Windows 11 Pro install skips Microsoft Account login and strips OneDrive, Copilot, Widgets, and ads completely.</p></div>
+      <div class="card"><h3>100% Anti-Cheat Safe</h3><p>Keeps TPM 2.0, Secure Boot, Defender, Store, and Snipping Tool intact. Ready for Fortnite EAC, Valorant Vanguard, and Faceit AC.</p></div>
+      <div class="card"><h3>Pairs With Nyx Suite</h3><p>Zero conflicting tweaks—NyxOS delivers the clean base & Liquid-Chrome UI while your Nyx tweak app handles live FPS & latency tuning.</p></div>
+    </section>
+
+    <section class="price-box">
+      <h2>NyxOS v1.0.0 — Competitive Gaming Edition</h2>
+      <div class="price">$5 <span>USD · one-time · instant download</span></div>
+      <p style="color: var(--muted); margin-bottom: 24px;">Includes 1-Click PC Installer, 1-Click Win11 Pro ISO Builder, Boot Animation, Liquid-Chrome UI Presets & 1-Click Revert.</p>
+      <a class="btn btn-primary" href="https://payhip.com/b/2VMZC" target="_blank" rel="noopener">Get NyxOS Now</a>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Nyx &nbsp;·&nbsp; NyxOS Competitive Gaming Edition</p>
+      <p style="margin-top: 6px; opacity: 0.72;">Not affiliated with Microsoft, Epic Games, Fortnite, or Riot Games. NyxOS does not redistribute Microsoft Windows ISO files or product keys; customers use their own legitimate Windows 11 installation or official Microsoft ISO.</p>
+    </footer>
+  </div>
+</body>
+</html>
